@@ -9,7 +9,7 @@ export function createAcademicCard(academic) {
 	groupElement.setAttribute("data-aos", "zoom-in");
 
 	const position = academic.position === "right" ? "right" : "left";
-	const coursing = academic.status === "Cursando" ? "status" : "";
+	const coursing = academic.status?.startsWith("Cursando") ? "status" : "";
 
 	applyStyles(
 		cardFragment,

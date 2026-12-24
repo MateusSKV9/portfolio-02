@@ -20,7 +20,7 @@ export const academics = [
 		description:
 			"Entrei para faculdade UESB, onde pude aprofundar meus conhecimentos em lógica de programação, algoritmos e estrutura de Dados. Até então, já desenvolvi nas linguagens C, C++, Java, JavaScript, HTML e CSS.",
 		image: uesbImage,
-		status: "Cursando",
+		status: "Cursando (7/8)",
 		position: "left",
 	},
 	{
