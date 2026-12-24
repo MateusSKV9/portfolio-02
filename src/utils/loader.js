@@ -1,10 +1,28 @@
 export function initLoader() {
-	window.addEventListener("load", () => {
-		const loader = document.getElementById("loading-screen");
-		if (loader) {
-			loader.classList.add("loading-screen--hidden");
+	const loader = document.getElementById("loading-screen");
+	if (!loader) return;
 
-			setTimeout(() => loader.remove(), 500);
-		}
-	});
+	let isHidden = false;
+	const hideLoader = () => {
+		if (isHidden) return;
+		isHidden = true;
+		loader.classList.add("loading-screen--hidden");
+		setTimeout(() => loader.remove(), 500);
+	};
+
+	if (document.readyState === "complete") {
+		hideLoader();
+		return;
+	}
+
+	const fallbackTimer = setTimeout(hideLoader, 3000);
+
+	window.addEventListener(
+		"load",
+		() => {
+			clearTimeout(fallbackTimer);
+			hideLoader();
+		},
+		{ once: true }
+	);
 }

@@ -8,14 +8,15 @@ import { initToggleMenu, initWindowResize } from "./utils/toggleMenu";
 
 applySavedTheme();
 
-document.addEventListener("DOMContentLoaded", () => {
+function initApp() {
+	initLoader();
+
 	renderProjects(projects);
 	renderAcademics(academics);
 	renderExperiences(experiences);
 
 	initTheme();
 	initActiveMenuObserver();
-	initLoader();
 
 	initToggleMenu();
 	initWindowResize();
@@ -29,4 +30,10 @@ document.addEventListener("DOMContentLoaded", () => {
 	if (typeof AOS !== "undefined") {
 		AOS.init();
 	}
-});
+}
+
+if (document.readyState === "loading") {
+	document.addEventListener("DOMContentLoaded", initApp, { once: true });
+} else {
+	initApp();
+}

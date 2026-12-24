@@ -11,5 +11,8 @@ export function renderExperiences(experiences) {
 	});
 
 	container.appendChild(fragment);
-	AOS.refresh();
+	
+	if (typeof AOS !== "undefined") {
+		AOS.refresh();
+	}
 }

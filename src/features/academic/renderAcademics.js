@@ -12,5 +12,8 @@ export function renderAcademics(academics) {
 	});
 
 	container.appendChild(fragment);
-	AOS.refresh();
+	
+	if (typeof AOS !== "undefined") {
+		AOS.refresh();
+	}
 }

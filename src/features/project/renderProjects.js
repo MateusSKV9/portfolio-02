@@ -12,5 +12,8 @@ export function renderProjects(projects) {
 	});
 
 	container.appendChild(fragment);
-	AOS.refresh();
+	
+	if (typeof AOS !== "undefined") {
+		AOS.refresh();
+	}
 }
