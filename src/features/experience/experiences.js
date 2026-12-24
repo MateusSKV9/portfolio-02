@@ -4,6 +4,29 @@ import imageCegesp from "./../../assets/images/experience/cegesp-logo.webp";
 
 export const experiences = [
 	{
+		company: "UESB",
+		period: "Set/2026 – Dez/2026",
+		duration: "(4 meses)",
+		image: imageUesb,
+		role: "Monitor Acadêmico",
+		description: "Algoritmos e Programação",
+		responsibilities: [
+			{
+				title: "Orientação e Aprofundamento Técnico",
+				text: "Auxiliei estudantes na compreensão de conceitos fundamentais de programação, abordando estruturas de repetição, recursividade, structs, vetores, arrays de caracteres, ponteiros e alocação dinâmica de memória em C e C++.",
+			},
+			{
+				title: "Resolução de Problemas e Raciocínio Lógico",
+				text: "Orientei os discentes na interpretação e resolução de exercícios práticos, apresentando estratégias e sugestões para o desenvolvimento do raciocínio lógico, da construção de algoritmos e da aplicação de boas práticas de programação.",
+			},
+			{
+				title: "Acompanhamento e Comunicação Acadêmica",
+				text: "Organizei encontros semanais de monitoria, mantive a comunicação com os discentes e disponibilizei orientações complementares para esclarecimento de dúvidas e acompanhamento contínuo da aprendizagem.",
+			},
+		],
+		technologies: ["C", "C++"],
+	},
+	{
 		company: "UESB/CEGESP",
 		period: "Abr/2025 – Dez/2025",
 		duration: "(6 meses)",
