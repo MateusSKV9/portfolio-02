@@ -29,7 +29,7 @@ export const experiences = [
 	{
 		company: "UESB/CEGESP",
 		period: "Abr/2025 – Dez/2025",
-		duration: "(6 meses)",
+		duration: "(9 meses)",
 		image: imageCegesp,
 		role: "Desenvolvedor Frontend",
 		description: "Centro de Estudos em Gestão Pública - CEGESP/UESB",

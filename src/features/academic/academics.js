@@ -28,7 +28,7 @@ export const academics = [
 		period: "2024",
 		course: "Desenvolvimento Front-End ",
 		description:
-			"Entrei para a residência tecnológica na trilha de Frontend, onde estudei e apliquei UI/UX, Angular, TypeScript, JavaScript, HTML e CSS. Além disso, participei no desenvolvimento de um SASS, o qual foi moldado pela minha equipe da residência. Implementei o Frontend em Angular.",
+			"Entrei para a residência tecnológica na trilha de Frontend, onde estudei e apliquei UI/UX, Angular, TypeScript, JavaScript, HTML e CSS. Além disso, participei no desenvolvimento de um SaaS, o qual foi moldado pela minha equipe da residência. Implementei o Frontend em Angular.",
 		image: cepedimage,
 		status: null,
 		position: "right",

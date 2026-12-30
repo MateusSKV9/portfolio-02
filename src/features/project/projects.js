@@ -1,9 +1,6 @@
 import gerenciadorImage from "./../../assets/images/projects/estoque.webp";
 import clipboardLanding from "./../../assets/images/projects/clipboard-landing-page.webp";
 import sunnysideAgency from "./../../assets/images/projects/sunnyside-agency-landing-page.webp";
-import foodLanding from "./../../assets/images/projects/food-landing-page.webp";
-import ticketGenerator from "./../../assets/images/projects/conference-ticket-generator.webp";
-import itSolutions from "./../../assets/images/projects/it-solutions.webp";
 import catalogoProdutos from "./../../assets/images/projects/catalogo-produtos.webp";
 import gerenciadorEventos from "./../../assets/images/projects/gerenciador-eventos.webp";
 import gerenciadorLivros from "./../../assets/images/projects/gerenciador-livros.webp";
@@ -13,12 +10,13 @@ import taskibit from "./../../assets/images/projects/taskibit.webp";
 export const projects = [
 	{
 		name: "Taskibit",
+		featured: true,
 		image: taskibit,
 		deployLink: "https://taskibit.vercel.app/",
 		codeLink: "https://github.com/MateusSKV9/taskibit-showcase",
 		technologies: ["next", "react", "typescript", "prisma", "supabase", "css"],
 		description:
-			"Plataforma Full Stack que centraliza tarefas, hábitos, metas e anotações em um só lugar. A aplicação conta com quadro Kanban interativo, visualização responsiva com navegação intuitiva, autenticação segura e dados sincronizados via Prisma ORM e Supabase. Desenvolvida para oferecer alta performance sem dependências externas pesadas.",
+			"Plataforma Full-Stack de produtividade desenvolvida com Next.js, React e TypeScript, que centraliza o gerenciamento de tarefas, hábitos recorrentes, metas, anotações e etiquetas em um único ambiente integrado. Conta com dashboard analítico para acompanhamento de indicadores, quadros Kanban interativos com Drag and Drop, atualização otimista de dados (Optimistic UI), autenticação segura e experiência PWA totalmente responsiva. Sua arquitetura modular orientada a domínios (Feature-Driven Architecture) utiliza Server Actions, Prisma ORM e Supabase PostgreSQL, com foco em escalabilidade, integridade dos dados e performance. Implementa estratégias avançadas de renderização híbrida, React Suspense, Skeleton Loading e sincronização reativa entre cliente e servidor.",
 	},
 	{
 		name: "Catálogo de Produtos",
@@ -81,33 +79,6 @@ export const projects = [
 		codeLink: "https://github.com/MateusSKV9/frontend-mentor/tree/main/030-sunnyside-agency-landing-page-main",
 		technologies: ["javascript", "html", "css"],
 		description:
-			"Landing page frontend responsiva para uma agência criativa, desenvolvida com foco em layout moderno, tipografia marcante, seções bem estruturadas e adaptação para diferentes tamanhos de tela..",
+			"Landing page frontend responsiva para uma agência criativa, desenvolvida com foco em layout moderno, tipografia marcante, seções bem estruturadas e adaptação para diferentes tamanhos de tela.",
 	},
-	// {
-	// 	name: "Lading Page Food Theme",
-	// 	image: foodLanding,
-	// 	deployLink: "https://mateusskv9.github.io/landing-page-food-theme/",
-	// 	codeLink: "https://github.com/MateusSKV9/landing-page-food-theme",
-	// 	technologies: ["javascript", "html", "css"],
-	// 	description:
-	// 		"Página de restaurante minimalista e elegante com seção de cardápio, avaliações e contato. O site encontra-se totalmente responsivo e com animações suaves da biblioteca ScrollReveal.",
-	// },
-	// {
-	// 	name: "Gerador de Ingressos",
-	// 	image: ticketGenerator,
-	// 	deployLink: "https://mateusskv9.github.io/frontend-mentor/023-conference-ticket-generator-main/",
-	// 	codeLink: "https://github.com/MateusSKV9/frontend-mentor/tree/main/023-conference-ticket-generator-main",
-	// 	technologies: ["javascript", "html", "css"],
-	// 	description:
-	// 		"Gerador de ingresso para conferência. Inicialmente a página exibe um formulário para o usuário inserir seus dados, inclusive imagem. Uma vez preenchido todos os dados e submetidas, um ingresso é gerado exibindo as informações do usuário.",
-	// },
-	// {
-	// 	name: "IT Solutions",
-	// 	image: itSolutions,
-	// 	deployLink: "https://projects-js.vercel.app/001-it-solutions/",
-	// 	codeLink: "https://github.com/MateusSKV9/projects/tree/main/001-it-solutions",
-	// 	technologies: ["html", "css"],
-	// 	description:
-	// 		"IT Solutions é aplicação que reflete a ideia e aparência de um site empresarial, com um design elegante, e com o layout dividido em seções como Parceiros, Produto, Galeria, Feedbacks etc.",
-	// },
 ];
