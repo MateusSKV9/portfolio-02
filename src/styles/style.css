@@ -17,6 +17,10 @@
 	--white: #fff;
 	--yellow: #ffe100;
 	--whitesmoke: #fafafa;
+	--surface: #fafafa;
+	--surface-elevated: #ffffff;
+	--surface-text: #1a1c22;
+	--border-subtle: rgba(0, 0, 0, 0.16);
 	--boxShadow: rgba(0, 0, 0, 0.25);
 	--black: #1a1c22;
 	--grade: rgba(0, 0, 0, 0.03);
@@ -28,6 +32,10 @@
 	--text: #1a1c22;
 	--background: #1a1c22;
 	--secondary: #fff;
+	--surface: #23262f;
+	--surface-elevated: #2c303b;
+	--surface-text: #f3f4f6;
+	--border-subtle: rgba(255, 255, 255, 0.16);
 	--toggle-boxShadow: rgba(255, 255, 255, 0.25);
 	--boxShadow-highlight: rgba(255, 255, 255, 0.25);
 	--grade: rgba(255, 255, 255, 0.03);
@@ -161,11 +169,50 @@ section:not(#home) {
 
 /* ######## CONTAINERS ######## */
 
+.project__filters {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+}
+
+.filter-btn {
+	padding: 10px 20px;
+	border-radius: 10px;
+	border: 1px solid var(--primary);
+	background-color: var(--surface);
+	color: var(--surface-text);
+	box-shadow: 0px 3px 1px var(--toggle-boxShadow);
+	font-family: var(--Inter);
+	font-size: 0.95rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+
+	&:hover {
+		transform: translateY(-2px);
+		background-color: var(--primary);
+		color: var(--white);
+	}
+
+	&:active {
+		transform: translateY(0px);
+		box-shadow: 0px 1px 0px var(--toggle-boxShadow);
+	}
+}
+
+.filter-btn--active {
+	background-color: var(--primary);
+	color: var(--white);
+	box-shadow: 0px 3px 0px var(--boxShadow-highlight);
+}
+
 .project__container {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: 40px;
+	width: 100%;
 }
 
 .project__icon {
@@ -198,6 +245,250 @@ section:not(#home) {
 		height: 960px;
 		transform: translateX(-50%);
 	}
+}
+
+.back-to-top {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	border: 2px solid var(--white);
+	background-color: var(--primary);
+	color: var(--white);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 4px 12px var(--boxShadow);
+	cursor: pointer;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(12px);
+	transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+	z-index: 990;
+
+	&:hover {
+		transform: translateY(-2px);
+	}
+
+	svg {
+		width: 20px;
+		height: 20px;
+	}
+}
+
+.back-to-top--visible {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* ######## METRICS ######## */
+
+.metrics {
+	width: 100%;
+	padding: 0 8px;
+}
+
+.metrics__grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 20px;
+	width: 100%;
+}
+
+.metrics__card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 6px;
+	padding: 20px 16px;
+	background-color: var(--surface);
+	color: var(--surface-text);
+	border: 1px solid var(--border-subtle);
+	border-top: 4px solid var(--primary);
+	border-radius: 12px;
+	box-shadow: 0 3px 6px var(--boxShadow);
+}
+
+.metrics__value {
+	font-size: 2rem;
+	font-weight: 900;
+	color: var(--primary);
+	line-height: 1.1;
+}
+
+.metrics__label {
+	font-size: 0.95rem;
+	line-height: 1.3;
+}
+
+@media (max-width: 900px) {
+	.metrics__grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 500px) {
+	.metrics__grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ######## PROJECT MODAL ######## */
+
+.project-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.project-modal--open {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+}
+
+.project-modal__backdrop {
+	position: absolute;
+	inset: 0;
+	background-color: rgba(0, 0, 0, 0.65);
+	backdrop-filter: blur(4px);
+}
+
+.project-modal__dialog {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 680px;
+	max-height: 90vh;
+	overflow-y: auto;
+	background-color: var(--surface);
+	color: var(--surface-text);
+	border: 1px solid var(--border-subtle);
+	border-radius: 20px;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.project-modal__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 16px 24px;
+	background-color: var(--primary);
+	color: var(--white);
+}
+
+.project-modal__title {
+	font-size: 1.4rem;
+}
+
+.project-modal__close {
+	background: transparent;
+	border: none;
+	color: var(--white);
+	font-size: 2rem;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0 4px;
+}
+
+.project-modal__body {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 24px;
+}
+
+.project-modal__image {
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	object-position: top left;
+	border-radius: 12px;
+	border: 1px solid var(--border-subtle);
+}
+
+.project-modal__description {
+	font-size: 1.05rem;
+	line-height: 1.6;
+}
+
+.project-modal__tech-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	list-style: none;
+}
+
+.project-modal__tech-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border-radius: 999px;
+	background-color: var(--surface-elevated);
+	border: 1px solid var(--border-subtle);
+	font-size: 0.9rem;
+	font-weight: 600;
+	text-transform: capitalize;
+}
+
+.project-modal__tech-icon {
+	width: 18px;
+	height: 18px;
+}
+
+.project-modal__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 4px;
+}
+
+.project-modal__link {
+	padding: 10px 20px;
+	border-radius: 10px;
+	font-weight: 600;
+	font-size: 1rem;
+	border: 1px solid var(--primary);
+	transition: transform 0.15s ease, opacity 0.15s ease;
+
+	&:hover {
+		transform: translateY(-2px);
+	}
+}
+
+.project-modal__link--primary {
+	background-color: var(--primary);
+	color: var(--white);
+}
+
+.project-modal__link--secondary {
+	background-color: var(--surface-elevated);
+	color: var(--surface-text);
 }
 
 .experience {

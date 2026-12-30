@@ -1,7 +1,11 @@
 .card-wrapper {
-	display: flex; 
+	display: flex;
 	max-width: calc(50% - 20px);
 	width: 100%;
+}
+
+.featured {
+	max-width: 100%;
 }
 
 .card {
@@ -9,11 +13,12 @@
 	flex-direction: column;
 	width: 100%;
 
-	background-color: var(--whitesmoke);
+	background-color: var(--surface);
+	color: var(--surface-text);
 	border-radius: 30px 0px 30px 0px;
 	overflow: hidden;
 	box-shadow: 0px 3px 3px var(--boxShadow);
-	border: 1px solid var(--boxShadow);
+	border: 1px solid var(--border-subtle);
 	transition: transform 0.15s linear;
 
 	&:hover {
@@ -53,17 +58,16 @@
 	flex-direction: column;
 
 	align-items: center;
-	justify-content: center;
 	gap: 8px;
 }
 
 .image {
-	width: 250px;
-	height: 250px;
-	aspect-ratio: 1 / 1;
+	width: 260px;
+	height: auto;
+	aspect-ratio: 16 / 10;
 	border-radius: 8px;
 	object-fit: cover;
-	object-position: left;
+	object-position: top left;
 }
 
 .technologies-list {
@@ -86,10 +90,11 @@
 
 .academic-link {
 	padding: 8px 12px;
-	border: 1px solid var(--boxShadow);
+	border: 1px solid var(--border-subtle);
 	box-shadow: 0px 3px 3px var(--boxShadow);
 	border-radius: 8px;
-	background-color: var(--white);
+	background-color: var(--surface-elevated);
+	color: var(--surface-text);
 	font-weight: bold;
 	font-size: 1.2rem;
 	transition: all 0.15s ease;
@@ -99,7 +104,8 @@
 	gap: 2px;
 
 	&:hover {
-		color: var(--primary);
+		color: var(--white);
+		background-color: var(--primary);
 		border-color: var(--primary);
 	}
 
