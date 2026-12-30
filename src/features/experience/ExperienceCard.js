@@ -1,5 +1,5 @@
-import { applyStyles } from "../../utils/applyStyles";
 import styles from "./ExperienceCard.module.css";
+import { applyStyles } from "../../utils/applyStyles";
 
 const stylesMap = {
 	".card": "card",
@@ -27,8 +27,10 @@ export function createExperienceCard(experience) {
 
 	cardElement.setAttribute("data-aos", "fade-up");
 
-	cardElement.querySelector(".company-image").setAttribute("src", experience.image);
-	cardElement.querySelector(".company-image").setAttribute("alt", `Logo ${experience.company}`);
+	const companyImage = cardElement.querySelector(".company-image");
+	companyImage.setAttribute("src", experience.image);
+	companyImage.setAttribute("alt", `Logo ${experience.company}`);
+	companyImage.setAttribute("loading", "lazy");
 	cardElement.querySelector(".company").textContent = experience.company;
 	cardElement.querySelector(".role").textContent = experience.role;
 	cardElement.querySelector(".description").textContent = experience.description;

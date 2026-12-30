@@ -1,5 +1,5 @@
-import styles from "./Academic.module.css";
 import { applyStyles } from "./../../utils/applyStyles";
+import styles from "./Academic.module.css";
 
 export function createAcademicCard(academic) {
 	const template = document.querySelector("#academic-card-template");
@@ -31,8 +31,10 @@ export function createAcademicCard(academic) {
 	cardFragment.querySelector(".period").textContent = academic.period;
 	cardFragment.querySelector(".course").textContent = academic.course;
 	cardFragment.querySelector(".description").textContent = academic.description;
-	cardFragment.querySelector(".logo").setAttribute("src", academic.image);
-	cardFragment.querySelector(".logo").setAttribute("alt", `Logo ${academic.institution}`);
+	const logoEl = cardFragment.querySelector(".logo");
+	logoEl.setAttribute("src", academic.image);
+	logoEl.setAttribute("alt", `Logo ${academic.institution}`);
+	logoEl.setAttribute("loading", "lazy");
 	cardFragment.querySelector(".status").textContent = academic.status;
 
 	return cardFragment;

@@ -25,7 +25,10 @@ export function initTheme() {
 
 function updateIcon(btn, theme) {
 	const isDark = theme === "dark";
+	const label = isDark ? "Alternar para tema claro" : "Alternar para tema escuro";
 
+	btn.setAttribute("aria-label", label);
+	btn.setAttribute("title", label);
 	btn.replaceChildren();
 	const svgThemeIcon = isDark ? createSVG(iconTheme["dark"]) : createSVG(iconTheme["light"]);
 	btn.appendChild(svgThemeIcon);
