@@ -1,6 +1,9 @@
 import { academics, renderAcademics } from "./features/academic";
 import { experiences, renderExperiences } from "./features/experience";
 import { projects, renderProjects } from "./features/project";
+import { initProjectFilters } from "./features/project/renderProjects";
+import { initBackToTop } from "./utils/backToTop";
+import { initContactForm } from "./utils/contactForm";
 import { initLoader } from "./utils/loader";
 import { initActiveMenuObserver } from "./utils/scroll";
 import { applySavedTheme, initTheme } from "./utils/theme";
@@ -12,11 +15,14 @@ function initApp() {
 	initLoader();
 
 	renderProjects(projects);
+	initProjectFilters(projects);
 	renderAcademics(academics);
 	renderExperiences(experiences);
 
 	initTheme();
 	initActiveMenuObserver();
+	initContactForm();
+	initBackToTop();
 
 	initToggleMenu();
 	initWindowResize();
