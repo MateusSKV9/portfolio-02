@@ -20,6 +20,7 @@
 		<meta property="og:image:alt" content="Mateus Santos Logo" />
 		<meta property="og:url" content="https://mateus-santos-portfolio-02.vercel.app/" />
 		<meta property="og:type" content="website" />
+		<meta name="twitter:card" content="summary_large_image" />
 		<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
 		<link rel="stylesheet" href="./src/styles/style.css" />
 		<link rel="stylesheet" href="src/styles/header.css" />
@@ -46,9 +47,9 @@
 			<div class="header__wrapper">
 				<div class="header__intro">
 					<a class="header__logo" href="#home">
-						<h1 class="header__title">Mateus Santos</h1>
+						<span class="header__title">Mateus Santos</span>
 					</a>
-					<button class="toggle-menu" type="button" title="Menu">
+					<button class="toggle-menu" type="button" title="Menu" aria-label="Abrir ou fechar menu">
 						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
 							<path
 								fill="currentColor"
@@ -165,7 +166,7 @@
 						</svg>
 					</a>
 
-					<a href="#" target="_blank" rel="noopener noreferrer" title="Email">
+					<a href="mailto:paineaov779@gmail.com" title="Email" aria-label="Enviar e-mail">
 						<svg class="home__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
 							<path
 								fill="currentColor"
@@ -173,6 +174,29 @@
 							/>
 						</svg>
 					</a>
+				</div>
+			</section>
+
+			<!-- QUICK METRICS / ABOUT -->
+
+			<section id="metrics" class="metrics" aria-label="Resumo rápido">
+				<div class="metrics__grid">
+					<article class="metrics__card">
+						<span class="metrics__value">8+</span>
+						<span class="metrics__label">Projetos publicados</span>
+					</article>
+					<article class="metrics__card">
+						<span class="metrics__value">2+</span>
+						<span class="metrics__label">Anos em projetos e residência</span>
+					</article>
+					<article class="metrics__card">
+						<span class="metrics__value">2x</span>
+						<span class="metrics__label">Monitorias acadêmicas (C/C++)</span>
+					</article>
+					<article class="metrics__card">
+						<span class="metrics__value">7/8</span>
+						<span class="metrics__label">Sistemas de Informação (UESB)</span>
+					</article>
 				</div>
 			</section>
 
@@ -419,6 +443,8 @@
 			<section id="project" class="project">
 				<h2 class="section-title">Projetos</h2>
 
+				<div class="project__filters" role="group" aria-label="Filtrar projetos por tecnologia"></div>
+
 				<div class="project__container"></div>
 			</section>
 
@@ -468,7 +494,7 @@
 					</svg>
 					<span>Mateus Santos</span>
 				</a>
-				<a class="contact__link" href="" target="_blank" rel="noopener noreferrer">
+				<a class="contact__link" href="mailto:mateussilvanzg@gmail.com">
 					<svg class="contact__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
 						<path
 							fill="currentColor"
@@ -483,19 +509,34 @@
 				<div class="contact__wrapper">
 					<div class="contact__group">
 						<label class="contact__label" for="name">Nome</label>
-						<input class="contact__input" type="text" name="name" id="name" placeholder="Digite seu nome" />
+						<input class="contact__input" type="text" name="name" id="name" placeholder="Digite seu nome" required />
 					</div>
 
 					<div class="contact__group">
 						<label class="contact__label" for="email">Email</label>
-						<input class="contact__input" type="email" name="email" id="email" placeholder="Digite seu email" />
+						<input
+							class="contact__input"
+							type="email"
+							name="email"
+							id="email"
+							placeholder="Digite seu email"
+							required
+						/>
 					</div>
 				</div>
 
 				<div class="contact__group">
 					<label class="contact__label" for="message">Mensagem</label>
-					<textarea class="contact__textarea" name="message" id="message" placeholder="Digite seu mensagem"></textarea>
+					<textarea
+						class="contact__textarea"
+						name="message"
+						id="message"
+						placeholder="Digite sua mensagem"
+						required
+					></textarea>
 				</div>
+
+				<p class="contact__feedback" role="status" aria-live="polite"></p>
 
 				<div class="container-link-button">
 					<input class="link-button contact__button--secondary" type="reset" value="Limpar" />
@@ -513,6 +554,21 @@
 				<p class="contact__rights">© <span class="copyright-year">2025</span> Mateus Santos</p>
 			</form>
 		</footer>
+
+		<button class="back-to-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2.5"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<path d="M18 15l-6-6-6 6" />
+			</svg>
+		</button>
 
 		<!-- ############ TEMPLATES ############ -->
 
@@ -609,6 +665,35 @@
 					<ul class="technologies-list"></ul>
 				</div>
 			</article>
+		</template>
+
+		<!-- PROJECT MODAL -->
+
+		<template id="project-modal-template">
+			<div class="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+				<div class="project-modal__backdrop" data-close-modal></div>
+				<div class="project-modal__dialog">
+					<header class="project-modal__header">
+						<h3 id="project-modal-title" class="project-modal__title"></h3>
+						<button type="button" class="project-modal__close" aria-label="Fechar detalhes" data-close-modal>
+							&times;
+						</button>
+					</header>
+					<div class="project-modal__body">
+						<img class="project-modal__image" src="" alt="" />
+						<p class="project-modal__description"></p>
+						<ul class="project-modal__tech-list"></ul>
+						<div class="project-modal__links">
+							<a class="project-modal__link project-modal__link--primary" target="_blank" rel="noopener noreferrer"
+								>Visualizar</a
+							>
+							<a class="project-modal__link project-modal__link--secondary" target="_blank" rel="noopener noreferrer"
+								>Code</a
+							>
+						</div>
+					</div>
+				</div>
+			</div>
 		</template>
 
 		<script type="module" src="/src/main.js"></script>

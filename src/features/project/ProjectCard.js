@@ -1,10 +1,11 @@
-import styles from "./Project.module.css";
+import { openProjectModal } from "./projectModal";
 import { applyStyles } from "./../../utils/applyStyles";
 import { techIcons } from "../../assets/icons/icons";
 import { createSVG } from "../../utils/generateSvg";
+import styles from "./Project.module.css";
 
 const stylesMap = {
-	".card-wrapper": "card-wrapper", // Mapeia o wrapper se precisar de CSS nele
+	".card-wrapper": "card-wrapper",
 	".card": "card",
 	".header": "header",
 	".body": "body",
@@ -25,6 +26,10 @@ export function createProjectCard(project) {
 
 	applyStyles(cardFragment, stylesMap, styles);
 
+	if (project.featured && styles["featured"]) {
+		wrapperElement.classList.add(styles["featured"]);
+	}
+
 	wrapperElement.setAttribute("data-aos", "fade-up");
 	wrapperElement.setAttribute("data-aos-easing", "linear");
 	wrapperElement.setAttribute("data-aos-duration", "300");
@@ -32,10 +37,19 @@ export function createProjectCard(project) {
 
 	cardElement.querySelector(".name").textContent = project.name;
 	cardElement.querySelector(".description").textContent = project.description;
-	cardElement.querySelector(".image").setAttribute("src", project.image);
-	cardElement.querySelector(".image").setAttribute("alt", project.name);
-	cardElement.querySelector(".deploy-link").setAttribute("href", project.deployLink);
-	cardElement.querySelector(".code-link").setAttribute("href", project.codeLink);
+
+	const imageEl = cardElement.querySelector(".image");
+	imageEl.setAttribute("src", project.image);
+	imageEl.setAttribute("alt", `Screenshot do projeto ${project.name}`);
+	imageEl.setAttribute("loading", "lazy");
+
+	const deployLink = cardElement.querySelector(".deploy-link");
+	deployLink.setAttribute("href", project.deployLink);
+	deployLink.setAttribute("rel", "noopener noreferrer");
+
+	const codeLink = cardElement.querySelector(".code-link");
+	codeLink.setAttribute("href", project.codeLink);
+	codeLink.setAttribute("rel", "noopener noreferrer");
 
 	const technologiesList = cardElement.querySelector(".technologies-list");
 
@@ -55,6 +69,14 @@ export function createProjectCard(project) {
 			technologiesList.appendChild(li);
 		}
 	});
+
+	cardElement.addEventListener("click", (e) => {
+		if (e.target.closest("a")) return;
+		openProjectModal(project);
+	});
+
+	cardElement.style.cursor = "pointer";
+	cardElement.setAttribute("title", "Clique para ver detalhes do projeto");
 
 	return cardFragment;
 }
