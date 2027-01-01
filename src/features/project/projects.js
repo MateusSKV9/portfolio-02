@@ -37,15 +37,6 @@ export const projects = [
 			"Gerenciador de eventos em React com arquitetura baseada em features, CRUD de eventos e categorias, hooks personalizados, Context API, diferentes formatos de exibição de eventos, ordenação dinâmica por prazo ou nome e visualização inteligente de tempo restante com barra de progresso por evento. Os dados estão sincronizados e persistentes no localStorage.",
 	},
 	{
-		name: "Gerenciador de Tarefas",
-		image: gerenciadorTarefas,
-		deployLink: "https://gerenciador-tarefas-khaki.vercel.app/",
-		codeLink: "https://github.com/MateusSKV9/gerenciador-tarefas",
-		technologies: ["next", "react", "typescript", "html", "css"],
-		description:
-			"Gerenciador de tarefas em Next.js 16 e TypeScript com arquitetura baseada em features, Server Actions para CRUD de tarefas e categorias, Optimistic UI para interações instantâneas, dashboard com gráficos dinâmicos (Recharts), validação robusta com Zod, feedback visual com Sonner e gerenciamento inteligente de cache e revalidação de dados.",
-	},
-	{
 		name: "Gerenciador de Livros",
 		image: gerenciadorLivros,
 		deployLink: "https://gerenciador-livros-mts.vercel.app/",
@@ -53,6 +44,15 @@ export const projects = [
 		technologies: ["react", "typescript", "html", "css"],
 		description:
 			"Gerenciador de livros em React e TypeScript com arquitetura baseada em features, CRUD de livros e categorias, hooks personalizados, Context API, controle de status de leitura, progresso por livro, marcação de favoritos, filtros e ordenação dinâmica, com persistência de dados via LocalStorage.",
+	},
+	{
+		name: "Gerenciador de Tarefas",
+		image: gerenciadorTarefas,
+		deployLink: "https://gerenciador-tarefas-khaki.vercel.app/",
+		codeLink: "https://github.com/MateusSKV9/gerenciador-tarefas",
+		technologies: ["next", "react", "typescript", "html", "css"],
+		description:
+			"Gerenciador de tarefas em Next.js 16 e TypeScript com arquitetura baseada em features, Server Actions para CRUD de tarefas e categorias, Optimistic UI para interações instantâneas, dashboard com gráficos dinâmicos (Recharts), validação robusta com Zod, feedback visual com Sonner e gerenciamento inteligente de cache e revalidação de dados.",
 	},
 	{
 		name: "Gerenciador de Estoque",
