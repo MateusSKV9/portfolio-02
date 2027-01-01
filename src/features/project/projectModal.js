@@ -56,7 +56,10 @@ export function openProjectModal(project) {
 			svg.classList.add("project-modal__tech-icon");
 			li.appendChild(svg);
 		}
-		li.appendChild(document.createTextNode(tech));
+
+		const techTransformation = document.createTextNode(tech.toUpperCase());
+
+		li.appendChild(techTransformation);
 		techList.appendChild(li);
 	});
 
